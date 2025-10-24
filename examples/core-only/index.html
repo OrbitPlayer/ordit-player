@@ -1,0 +1,83 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>OrbitPlayer Core Demo</title>
+    <style>
+      body{margin:0;font:14px/1.4 system-ui,sans-serif;background:#111;color:#eee}
+      .wrap{max-width:880px;margin:24px auto;padding:0 16px}
+      .stage{position:relative;background:#000;}
+      video{width:100%;display:block}
+      .controls{display:flex;gap:8px;margin-top:8px}
+      button,input{font:inherit}
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <h1>Core-only Demo</h1>
+      <p>仅使用 <code>@orbit-player/core</code>，通过原生按钮操作。</p>
+      <div class="stage" id="stage"></div>
+      <div class="controls">
+        <div>
+          <input id="src" size="60" placeholder="输入或粘贴视频URL后点击加载" value="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/WeAreGoingOnBullrun.mp4" />
+          <button id="load">加载</button>
+          <button id="destroy">Destroy</button>
+          <button id="load-invalid">加载无效URL</button>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:8px;align-items:center">
+          <button id="play">Play</button>
+          <button id="pause">Pause</button>
+          <label>Seek <input id="seek" type="range" min="0" max="100" step="1"></label>
+          <label>Vol <input id="vol" type="range" min="0" max="1" step="0.05" value="1"></label>
+          <button id="mute">Mute</button>
+          <label>Rate
+            <select id="rate">
+              <option>0.5</option>
+              <option selected>1</option>
+              <option>1.5</option>
+              <option>2</option>
+            </select>
+          </label>
+          <button id="fs-enter">Enter FS</button>
+          <button id="fs-exit">Exit FS</button>
+          <button id="pip-enter">Enter PiP</button>
+          <button id="pip-exit">Exit PiP</button>
+          <button id="flush">Flush</button>
+          <button id="reset-log">清空日志</button>
+          <button id="emit-custom">Emit Custom Event</button>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;gap:12px;margin-top:8px;align-items:center">
+          <label><input type="checkbox" id="toggle-hooks"> 启用 Action Hooks 日志</label>
+          <label><input type="checkbox" id="toggle-deriver" checked> 显示进度百分比 Deriver</label>
+          <label><input type="checkbox" id="mock-fs"> 使用 Mock Fullscreen Provider</label>
+          <label><input type="checkbox" id="mock-pip"> 使用 Mock PiP Provider</label>
+          <label><input type="checkbox" id="log-timeupdate"> 记录 timeupdate</label>
+          <label><input type="checkbox" id="log-progress"> 记录 progress</label>
+        </div>
+      </div>
+      <div style="margin-top:12px">
+        <strong>状态</strong>：
+        <span id="state-playing">playing: false</span> | 
+        <span id="state-time">time: 0 / 0</span> | 
+        <span id="state-volume">volume: 1 muted: false</span> | 
+        <span id="state-rate">rate: 1</span> | 
+        <span id="state-fs">fullscreen: false</span> | 
+        <span id="state-pip">pip: false</span> | 
+        <span id="state-progress">progress%: 0</span>
+        | <span id="state-buffered">buffered%: 0</span>
+        | <span id="state-fff">firstFrameMs: -</span>
+      </div>
+      <div style="margin-top:8px;color:#ffb4b4"><small>错误：<span id="last-error">无</span></small> <button id="clear-error">清空错误</button></div>
+      <div style="margin-top:8px">
+        <small>订阅计数：all=<span id="count-all">0</span> time=<span id="count-time">0</span></small>
+      </div>
+      <details style="margin-top:12px" open>
+        <summary>事件与动作日志</summary>
+        <pre id="log" style="max-height:220px;overflow:auto;background:#000;color:#0f0;padding:8px;border-radius:6px"></pre>
+      </details>
+      <p>提示：设置 <code>muted</code> 有助于通过浏览器自动播放策略。</p>
+    </div>
+    <script type="module" src="./main.ts"></script>
+  </body>
+  </html>

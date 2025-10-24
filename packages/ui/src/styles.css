@@ -1,0 +1,4 @@
+.orbitplayer-ui{position:absolute;left:8px;bottom:8px;display:flex;gap:8px;align-items:center;background:rgba(0,0,0,.5);color:#fff;padding:6px 8px;border-radius:6px;font:14px/1.2 system-ui}
+.orbitplayer-ui .op-btn{appearance:none;border:0;background:#1e80ff;color:#fff;padding:6px 10px;border-radius:4px;cursor:pointer}
+.orbitplayer-ui .op-time{opacity:.85}
+

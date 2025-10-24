@@ -1,0 +1,25 @@
+{
+  "name": "orbitplayer-monorepo",
+  "private": true,
+  "packageManager": "pnpm@10",
+  "scripts": {
+    "build": "pnpm -r --filter './packages/*' run build",
+    "clean": "pnpm -r --filter './packages/*' run clean",
+    "typecheck": "pnpm -r --filter './packages/*' run typecheck",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "dev:core-demo": "vite examples/core-only",
+    "build:core-demo": "vite build examples/core-only",
+    "dev:minimal-demo": "vite examples/minimal",
+    "build:minimal-demo": "vite build examples/minimal",
+    "test:e2e": "playwright test"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.48.0",
+    "jsdom": "^27.0.1",
+    "sirv-cli": "^3.0.1",
+    "tslib": "^2.8.1",
+    "vite": "^5.4.0",
+    "vitest": "^1.6.0"
+  }
+}
